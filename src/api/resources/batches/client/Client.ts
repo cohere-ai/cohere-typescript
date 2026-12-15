@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient";
 import * as core from "../../../../core";
 import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody";
 import * as environments from "../../../../environments";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError";
 import * as errors from "../../../../errors/index";
@@ -35,6 +36,8 @@ export class BatchesClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.batches.list({
@@ -76,7 +79,11 @@ export class BatchesClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -134,6 +141,8 @@ export class BatchesClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.batches.create({
@@ -170,13 +179,16 @@ export class BatchesClient {
             method: "POST",
             headers: _headers,
             contentType: "application/json",
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.Batch.jsonOrThrow(request, {
-                unrecognizedObjectKeys: "passthrough",
-                allowUnrecognizedUnionMembers: true,
-                allowUnrecognizedEnumValues: true,
-            }),
+            body: mergeAdditionalBodyParameters(
+                serializers.Batch.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -234,6 +246,8 @@ export class BatchesClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.batches.retrieve("id")
@@ -261,11 +275,11 @@ export class BatchesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v2/batches/${core.url.encodePathParam(id)}`,
+                `v2/batches/${core.url.encodePathParam(id, errors.CohereError)}`,
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -323,6 +337,8 @@ export class BatchesClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.batches.cancel("id")
@@ -350,11 +366,11 @@ export class BatchesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v2/batches/${core.url.encodePathParam(id)}:cancel`,
+                `v2/batches/${core.url.encodePathParam(id, errors.CohereError)}:cancel`,
             ),
             method: "POST",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,

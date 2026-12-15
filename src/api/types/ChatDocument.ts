@@ -6,4 +6,6 @@
  * dictionary of strings. Some suggested keys are "text", "author", "date". Both the key name and the value will be
  * passed to the model.
  */
-export type ChatDocument = Record<string, string>;
+export type ChatDocument = {
+    [key: string]: string;
+};

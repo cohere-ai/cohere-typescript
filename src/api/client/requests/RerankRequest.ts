@@ -22,7 +22,7 @@ import type * as Cohere from "../../index";
  *     }
  */
 export interface RerankRequest {
-    /** The identifier of the model to use, eg `rerank-v3.5`. */
+    /** The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank). */
     model?: string;
     /** The search query */
     query: string;

@@ -3,16 +3,17 @@
 import type * as Cohere from "../../../../../../api/index";
 import * as core from "../../../../../../core";
 import type * as serializers from "../../../../../index";
+import { AudioTranscriptionsCreateJsonResponse } from "./AudioTranscriptionsCreateJsonResponse";
+import { AudioTranscriptionsCreateVerboseResponse } from "./AudioTranscriptionsCreateVerboseResponse";
 
-export const AudioTranscriptionsCreateResponse: core.serialization.ObjectSchema<
+export const AudioTranscriptionsCreateResponse: core.serialization.Schema<
     serializers.audio.AudioTranscriptionsCreateResponse.Raw,
     Cohere.audio.AudioTranscriptionsCreateResponse
-> = core.serialization.object({
-    text: core.serialization.string(),
-});
+> = core.serialization.undiscriminatedUnion([
+    AudioTranscriptionsCreateVerboseResponse,
+    AudioTranscriptionsCreateJsonResponse,
+]);
 
 export declare namespace AudioTranscriptionsCreateResponse {
-    export interface Raw {
-        text: string;
-    }
+    export type Raw = AudioTranscriptionsCreateVerboseResponse.Raw | AudioTranscriptionsCreateJsonResponse.Raw;
 }

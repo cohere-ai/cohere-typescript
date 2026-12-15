@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient";
 import * as core from "../../../../core";
 import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody";
 import * as environments from "../../../../environments";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError";
 import * as errors from "../../../../errors/index";
@@ -40,6 +41,8 @@ export class FinetuningClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.finetuning.listFinetunedModels({
@@ -81,7 +84,11 @@ export class FinetuningClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -146,6 +153,8 @@ export class FinetuningClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.finetuning.createFinetunedModel({
@@ -186,13 +195,16 @@ export class FinetuningClient {
             method: "POST",
             headers: _headers,
             contentType: "application/json",
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.finetuning.FinetunedModel.jsonOrThrow(request, {
-                unrecognizedObjectKeys: "passthrough",
-                allowUnrecognizedUnionMembers: true,
-                allowUnrecognizedEnumValues: true,
-            }),
+            body: mergeAdditionalBodyParameters(
+                serializers.finetuning.FinetunedModel.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -257,6 +269,8 @@ export class FinetuningClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.finetuning.getFinetunedModel("id")
@@ -284,11 +298,11 @@ export class FinetuningClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v1/finetuning/finetuned-models/${core.url.encodePathParam(id)}`,
+                `v1/finetuning/finetuned-models/${core.url.encodePathParam(id, errors.CohereError)}`,
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -354,6 +368,8 @@ export class FinetuningClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.finetuning.deleteFinetunedModel("id")
@@ -381,11 +397,11 @@ export class FinetuningClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v1/finetuning/finetuned-models/${core.url.encodePathParam(id)}`,
+                `v1/finetuning/finetuned-models/${core.url.encodePathParam(id, errors.CohereError)}`,
             ),
             method: "DELETE",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -451,6 +467,8 @@ export class FinetuningClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.finetuning.updateFinetunedModel("id", {
@@ -488,18 +506,21 @@ export class FinetuningClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v1/finetuning/finetuned-models/${core.url.encodePathParam(id)}`,
+                `v1/finetuning/finetuned-models/${core.url.encodePathParam(id, errors.CohereError)}`,
             ),
             method: "PATCH",
             headers: _headers,
             contentType: "application/json",
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.FinetuningUpdateFinetunedModelRequest.jsonOrThrow(request, {
-                unrecognizedObjectKeys: "passthrough",
-                allowUnrecognizedUnionMembers: true,
-                allowUnrecognizedEnumValues: true,
-            }),
+            body: mergeAdditionalBodyParameters(
+                serializers.FinetuningUpdateFinetunedModelRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -567,6 +588,8 @@ export class FinetuningClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.finetuning.listEvents("finetuned_model_id", {
@@ -606,11 +629,15 @@ export class FinetuningClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v1/finetuning/finetuned-models/${core.url.encodePathParam(finetuned_model_id)}/events`,
+                `v1/finetuning/finetuned-models/${core.url.encodePathParam(finetuned_model_id, errors.CohereError)}/events`,
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -678,6 +705,8 @@ export class FinetuningClient {
      * @throws {@link Cohere.NotFoundError}
      * @throws {@link Cohere.InternalServerError}
      * @throws {@link Cohere.ServiceUnavailableError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.finetuning.listTrainingStepMetrics("finetuned_model_id", {
@@ -717,11 +746,15 @@ export class FinetuningClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v1/finetuning/finetuned-models/${core.url.encodePathParam(finetuned_model_id)}/training-step-metrics`,
+                `v1/finetuning/finetuned-models/${core.url.encodePathParam(finetuned_model_id, errors.CohereError)}/training-step-metrics`,
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,

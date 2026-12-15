@@ -24,7 +24,7 @@ import type * as Cohere from "../../../../index";
  *     }
  */
 export interface ParseRequest {
-    /** The name of a compatible Cohere parse model. */
+    /** The name of a compatible [Cohere Parse model](https://docs.cohere.com/docs/parse). */
     model: string;
     document: Cohere.ParseDocument;
     outputFormat?: Cohere.ParseOutputFormat;

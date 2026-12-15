@@ -42,7 +42,7 @@ export interface V2EmbedRequest {
     /** The maximum number of tokens to embed per input. If the input text is longer than this, it will be truncated according to the `truncate` parameter. */
     maxTokens?: number;
     /**
-     * The number of dimensions of the output embedding. This is only available for `embed-v4` and newer models.
+     * The number of dimensions of the output embedding. This is only available for [`embed-v4`](https://docs.cohere.com/docs/cohere-embed) and newer models.
      * For supported dimensions, please refer to the [Embed models](https://docs.cohere.com/docs/cohere-embed) page.
      */
     outputDimension?: number;

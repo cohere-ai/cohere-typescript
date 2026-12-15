@@ -3,4 +3,6 @@
 /**
  * Response to request to delete a fine-tuned model.
  */
-export type DeleteFinetunedModelResponse = Record<string, unknown>;
+export type DeleteFinetunedModelResponse = {
+    [key: string]: unknown;
+};

@@ -2,9 +2,12 @@
 
 import type * as core from "../../core";
 import * as errors from "../../errors/index";
+import type * as Cohere from "../index";
 
 export class TooManyRequestsError extends errors.CohereError {
-    constructor(body?: unknown, rawResponse?: core.RawResponse) {
+    public declare readonly body: Cohere.GatewayTimeoutErrorBody;
+
+    constructor(body: Cohere.GatewayTimeoutErrorBody, rawResponse?: core.RawResponse) {
         super({
             message: "TooManyRequestsError",
             statusCode: 429,
@@ -16,6 +19,6 @@ export class TooManyRequestsError extends errors.CohereError {
             Error.captureStackTrace(this, this.constructor);
         }
 
-        this.name = this.constructor.name;
+        this.name = "TooManyRequestsError";
     }
 }

@@ -624,7 +624,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { message: "message", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -651,7 +651,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { message: "message", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -678,7 +678,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { message: "message", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -705,7 +705,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { message: "message", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -759,7 +759,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { message: "message", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -813,7 +813,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { message: "message", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1002,7 +1002,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { prompt: "prompt", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1029,7 +1029,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { prompt: "prompt", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1056,7 +1056,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { prompt: "prompt", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1083,7 +1083,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { prompt: "prompt", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1137,7 +1137,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { prompt: "prompt", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1191,7 +1191,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { prompt: "prompt", stream: false };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2335,7 +2335,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2360,7 +2360,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2385,7 +2385,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2410,7 +2410,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2460,7 +2460,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2510,7 +2510,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2743,7 +2743,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2771,7 +2771,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2799,7 +2799,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2827,7 +2827,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2883,7 +2883,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2939,7 +2939,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3230,7 +3230,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { inputs: ["inputs", "inputs"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3257,7 +3257,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { inputs: ["inputs", "inputs"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3284,7 +3284,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { inputs: ["inputs", "inputs"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3311,7 +3311,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { inputs: ["inputs", "inputs"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3365,7 +3365,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { inputs: ["inputs", "inputs"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3419,7 +3419,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { inputs: ["inputs", "inputs"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3600,7 +3600,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3627,7 +3627,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3654,7 +3654,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3681,7 +3681,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3735,7 +3735,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3789,7 +3789,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3967,7 +3967,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text", model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3995,7 +3995,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text", model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4023,7 +4023,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text", model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4051,7 +4051,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text", model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4107,7 +4107,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text", model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4163,7 +4163,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { text: "text", model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4337,7 +4337,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { tokens: [1, 1], model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4365,7 +4365,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { tokens: [1, 1], model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4393,7 +4393,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { tokens: [1, 1], model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4421,7 +4421,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { tokens: [1, 1], model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4477,7 +4477,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { tokens: [1, 1], model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4533,7 +4533,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { tokens: [1, 1], model: "model" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4654,7 +4654,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().post("/v1/check-api-key").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -4672,7 +4672,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().post("/v1/check-api-key").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -4690,7 +4690,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().post("/v1/check-api-key").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -4708,7 +4708,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().post("/v1/check-api-key").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -4744,7 +4744,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().post("/v1/check-api-key").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -4780,7 +4780,7 @@ describe("CohereClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().post("/v1/check-api-key").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 

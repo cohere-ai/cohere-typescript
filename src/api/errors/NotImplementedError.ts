@@ -2,9 +2,12 @@
 
 import type * as core from "../../core";
 import * as errors from "../../errors/index";
+import type * as Cohere from "../index";
 
 export class NotImplementedError extends errors.CohereError {
-    constructor(body?: unknown, rawResponse?: core.RawResponse) {
+    public declare readonly body: Cohere.NotImplementedErrorBody;
+
+    constructor(body: Cohere.NotImplementedErrorBody, rawResponse?: core.RawResponse) {
         super({
             message: "NotImplementedError",
             statusCode: 501,
@@ -16,6 +19,6 @@ export class NotImplementedError extends errors.CohereError {
             Error.captureStackTrace(this, this.constructor);
         }
 
-        this.name = this.constructor.name;
+        this.name = "NotImplementedError";
     }
 }

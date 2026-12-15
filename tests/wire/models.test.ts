@@ -143,7 +143,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models/model").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -161,7 +161,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models/model").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -179,7 +179,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models/model").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -197,7 +197,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models/model").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -233,7 +233,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models/model").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -269,7 +269,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models/model").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -409,7 +409,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -427,7 +427,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -445,7 +445,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -463,7 +463,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -499,7 +499,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -535,7 +535,7 @@ describe("ModelsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/models").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
