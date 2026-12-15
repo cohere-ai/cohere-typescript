@@ -149,7 +149,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -167,7 +167,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -185,7 +185,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -203,7 +203,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -239,7 +239,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -275,7 +275,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -384,7 +384,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/usage").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -402,7 +402,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/usage").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -420,7 +420,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/usage").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -438,7 +438,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/usage").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -474,7 +474,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/usage").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -510,7 +510,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/usage").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -657,7 +657,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/id").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -675,7 +675,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/id").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -693,7 +693,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/id").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -711,7 +711,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/id").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -747,7 +747,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/id").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -783,7 +783,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/datasets/id").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -892,7 +892,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/v1/datasets/id").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -910,7 +910,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/v1/datasets/id").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -928,7 +928,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/v1/datasets/id").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -946,7 +946,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/v1/datasets/id").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -982,7 +982,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/v1/datasets/id").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -1018,7 +1018,7 @@ describe("DatasetsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/v1/datasets/id").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 

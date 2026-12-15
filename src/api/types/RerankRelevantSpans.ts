@@ -3,7 +3,7 @@
 import type * as Cohere from "../index";
 
 /**
- * When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for Rerank v5 and newer models.
+ * When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for [Rerank v5](https://docs.cohere.com/docs/rerank) and newer models.
  */
 export interface RerankRelevantSpans {
     /** One of `"enabled"` or `"disabled"`. Controls whether relevant spans will be returned in the API response. */

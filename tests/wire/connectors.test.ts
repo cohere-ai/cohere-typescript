@@ -147,7 +147,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -165,7 +165,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -183,7 +183,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -201,7 +201,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -237,7 +237,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -273,7 +273,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -474,7 +474,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { name: "name", url: "url" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -502,7 +502,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { name: "name", url: "url" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -530,7 +530,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { name: "name", url: "url" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -558,7 +558,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { name: "name", url: "url" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -614,7 +614,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { name: "name", url: "url" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -670,7 +670,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { name: "name", url: "url" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -831,7 +831,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors/id").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
 
@@ -849,7 +849,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors/id").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -867,7 +867,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors/id").respondWith().statusCode(498).jsonBody(rawResponseBody).build();
 
@@ -885,7 +885,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors/id").respondWith().statusCode(499).jsonBody(rawResponseBody).build();
 
@@ -921,7 +921,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors/id").respondWith().statusCode(501).jsonBody(rawResponseBody).build();
 
@@ -957,7 +957,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v1/connectors/id").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -1096,7 +1096,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1120,7 +1120,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1144,7 +1144,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1168,7 +1168,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1216,7 +1216,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1264,7 +1264,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1456,7 +1456,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1481,7 +1481,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1506,7 +1506,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1531,7 +1531,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1581,7 +1581,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1631,7 +1631,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1779,7 +1779,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1803,7 +1803,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1827,7 +1827,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1851,7 +1851,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1899,7 +1899,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1947,7 +1947,7 @@ describe("ConnectorsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

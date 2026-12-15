@@ -8,5 +8,7 @@ export const ChatDocument: core.serialization.Schema<serializers.ChatDocument.Ra
     core.serialization.record(core.serialization.string(), core.serialization.string());
 
 export declare namespace ChatDocument {
-    export type Raw = Record<string, string>;
+    export type Raw = {
+        [key: string]: string;
+    };
 }

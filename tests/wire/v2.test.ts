@@ -2811,7 +2811,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2855,7 +2855,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2899,7 +2899,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2943,7 +2943,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3031,7 +3031,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3119,7 +3119,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4163,7 +4163,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4207,7 +4207,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4251,7 +4251,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4295,7 +4295,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4383,7 +4383,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4471,7 +4471,7 @@ describe("V2Client", () => {
                 { role: "user", content: "content" },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4842,7 +4842,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", document: { type: "image_url", image_url: "image_url" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4873,7 +4873,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", document: { type: "image_url", image_url: "image_url" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4904,7 +4904,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", document: { type: "image_url", image_url: "image_url" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4935,7 +4935,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", document: { type: "image_url", image_url: "image_url" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4997,7 +4997,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", document: { type: "image_url", image_url: "image_url" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -5059,7 +5059,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", document: { type: "image_url", image_url: "image_url" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6239,7 +6239,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", input_type: "search_document" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6267,7 +6267,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", input_type: "search_document" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6295,7 +6295,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", input_type: "search_document" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6323,7 +6323,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", input_type: "search_document" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6379,7 +6379,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", input_type: "search_document" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6435,7 +6435,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", input_type: "search_document" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6708,7 +6708,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6737,7 +6737,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6766,7 +6766,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6795,7 +6795,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6853,7 +6853,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6911,7 +6911,7 @@ describe("V2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { model: "model", query: "query", documents: ["documents", "documents"] };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

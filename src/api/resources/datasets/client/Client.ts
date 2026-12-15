@@ -41,6 +41,8 @@ export class DatasetsClient {
      * @throws {@link Cohere.NotImplementedError}
      * @throws {@link Cohere.ServiceUnavailableError}
      * @throws {@link Cohere.GatewayTimeoutError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.datasets.list({
@@ -95,7 +97,11 @@ export class DatasetsClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -126,21 +132,75 @@ export class DatasetsClient {
                 case 404:
                     throw new Cohere.NotFoundError(_response.error.body, _response.rawResponse);
                 case 422:
-                    throw new Cohere.UnprocessableEntityError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.UnprocessableEntityError(
+                        serializers.UnprocessableEntityErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 429:
-                    throw new Cohere.TooManyRequestsError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.TooManyRequestsError(
+                        serializers.GatewayTimeoutErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 498:
-                    throw new Cohere.InvalidTokenError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.InvalidTokenError(
+                        serializers.ForbiddenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 499:
-                    throw new Cohere.ClientClosedRequestError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.ClientClosedRequestError(
+                        serializers.InternalServerErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Cohere.InternalServerError(_response.error.body, _response.rawResponse);
                 case 501:
-                    throw new Cohere.NotImplementedError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.NotImplementedError(
+                        serializers.NotImplementedErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 503:
                     throw new Cohere.ServiceUnavailableError(_response.error.body, _response.rawResponse);
                 case 504:
-                    throw new Cohere.GatewayTimeoutError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.GatewayTimeoutError(
+                        serializers.InvalidTokenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.CohereError({
                         statusCode: _response.error.statusCode,
@@ -173,6 +233,8 @@ export class DatasetsClient {
      * @throws {@link Cohere.NotImplementedError}
      * @throws {@link Cohere.ServiceUnavailableError}
      * @throws {@link Cohere.GatewayTimeoutError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     import { createReadStream } from "fs";
@@ -242,7 +304,11 @@ export class DatasetsClient {
             ),
             method: "POST",
             headers: _headers,
-            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             requestType: "file",
             duplex: _maybeEncodedRequest.duplex,
             body: _maybeEncodedRequest.body,
@@ -276,21 +342,75 @@ export class DatasetsClient {
                 case 404:
                     throw new Cohere.NotFoundError(_response.error.body, _response.rawResponse);
                 case 422:
-                    throw new Cohere.UnprocessableEntityError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.UnprocessableEntityError(
+                        serializers.UnprocessableEntityErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 429:
-                    throw new Cohere.TooManyRequestsError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.TooManyRequestsError(
+                        serializers.GatewayTimeoutErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 498:
-                    throw new Cohere.InvalidTokenError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.InvalidTokenError(
+                        serializers.ForbiddenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 499:
-                    throw new Cohere.ClientClosedRequestError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.ClientClosedRequestError(
+                        serializers.InternalServerErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Cohere.InternalServerError(_response.error.body, _response.rawResponse);
                 case 501:
-                    throw new Cohere.NotImplementedError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.NotImplementedError(
+                        serializers.NotImplementedErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 503:
                     throw new Cohere.ServiceUnavailableError(_response.error.body, _response.rawResponse);
                 case 504:
-                    throw new Cohere.GatewayTimeoutError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.GatewayTimeoutError(
+                        serializers.InvalidTokenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.CohereError({
                         statusCode: _response.error.statusCode,
@@ -320,6 +440,8 @@ export class DatasetsClient {
      * @throws {@link Cohere.NotImplementedError}
      * @throws {@link Cohere.ServiceUnavailableError}
      * @throws {@link Cohere.GatewayTimeoutError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.datasets.getUsage()
@@ -349,7 +471,7 @@ export class DatasetsClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -380,21 +502,75 @@ export class DatasetsClient {
                 case 404:
                     throw new Cohere.NotFoundError(_response.error.body, _response.rawResponse);
                 case 422:
-                    throw new Cohere.UnprocessableEntityError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.UnprocessableEntityError(
+                        serializers.UnprocessableEntityErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 429:
-                    throw new Cohere.TooManyRequestsError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.TooManyRequestsError(
+                        serializers.GatewayTimeoutErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 498:
-                    throw new Cohere.InvalidTokenError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.InvalidTokenError(
+                        serializers.ForbiddenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 499:
-                    throw new Cohere.ClientClosedRequestError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.ClientClosedRequestError(
+                        serializers.InternalServerErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Cohere.InternalServerError(_response.error.body, _response.rawResponse);
                 case 501:
-                    throw new Cohere.NotImplementedError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.NotImplementedError(
+                        serializers.NotImplementedErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 503:
                     throw new Cohere.ServiceUnavailableError(_response.error.body, _response.rawResponse);
                 case 504:
-                    throw new Cohere.GatewayTimeoutError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.GatewayTimeoutError(
+                        serializers.InvalidTokenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.CohereError({
                         statusCode: _response.error.statusCode,
@@ -425,6 +601,8 @@ export class DatasetsClient {
      * @throws {@link Cohere.NotImplementedError}
      * @throws {@link Cohere.ServiceUnavailableError}
      * @throws {@link Cohere.GatewayTimeoutError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.datasets.get("id")
@@ -452,11 +630,11 @@ export class DatasetsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v1/datasets/${core.url.encodePathParam(id)}`,
+                `v1/datasets/${core.url.encodePathParam(id, errors.CohereError)}`,
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -487,21 +665,75 @@ export class DatasetsClient {
                 case 404:
                     throw new Cohere.NotFoundError(_response.error.body, _response.rawResponse);
                 case 422:
-                    throw new Cohere.UnprocessableEntityError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.UnprocessableEntityError(
+                        serializers.UnprocessableEntityErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 429:
-                    throw new Cohere.TooManyRequestsError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.TooManyRequestsError(
+                        serializers.GatewayTimeoutErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 498:
-                    throw new Cohere.InvalidTokenError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.InvalidTokenError(
+                        serializers.ForbiddenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 499:
-                    throw new Cohere.ClientClosedRequestError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.ClientClosedRequestError(
+                        serializers.InternalServerErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Cohere.InternalServerError(_response.error.body, _response.rawResponse);
                 case 501:
-                    throw new Cohere.NotImplementedError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.NotImplementedError(
+                        serializers.NotImplementedErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 503:
                     throw new Cohere.ServiceUnavailableError(_response.error.body, _response.rawResponse);
                 case 504:
-                    throw new Cohere.GatewayTimeoutError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.GatewayTimeoutError(
+                        serializers.InvalidTokenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.CohereError({
                         statusCode: _response.error.statusCode,
@@ -532,6 +764,8 @@ export class DatasetsClient {
      * @throws {@link Cohere.NotImplementedError}
      * @throws {@link Cohere.ServiceUnavailableError}
      * @throws {@link Cohere.GatewayTimeoutError}
+     * @throws {@link errors.CohereError}
+     * @throws {@link errors.CohereTimeoutError}
      *
      * @example
      *     await client.datasets.delete("id")
@@ -559,11 +793,11 @@ export class DatasetsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.CohereEnvironment.Production,
-                `v1/datasets/${core.url.encodePathParam(id)}`,
+                `v1/datasets/${core.url.encodePathParam(id, errors.CohereError)}`,
             ),
             method: "DELETE",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 300) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -594,21 +828,75 @@ export class DatasetsClient {
                 case 404:
                     throw new Cohere.NotFoundError(_response.error.body, _response.rawResponse);
                 case 422:
-                    throw new Cohere.UnprocessableEntityError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.UnprocessableEntityError(
+                        serializers.UnprocessableEntityErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 429:
-                    throw new Cohere.TooManyRequestsError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.TooManyRequestsError(
+                        serializers.GatewayTimeoutErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 498:
-                    throw new Cohere.InvalidTokenError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.InvalidTokenError(
+                        serializers.ForbiddenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 499:
-                    throw new Cohere.ClientClosedRequestError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.ClientClosedRequestError(
+                        serializers.InternalServerErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Cohere.InternalServerError(_response.error.body, _response.rawResponse);
                 case 501:
-                    throw new Cohere.NotImplementedError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.NotImplementedError(
+                        serializers.NotImplementedErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 503:
                     throw new Cohere.ServiceUnavailableError(_response.error.body, _response.rawResponse);
                 case 504:
-                    throw new Cohere.GatewayTimeoutError(_response.error.body, _response.rawResponse);
+                    throw new Cohere.GatewayTimeoutError(
+                        serializers.InvalidTokenErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.CohereError({
                         statusCode: _response.error.statusCode,

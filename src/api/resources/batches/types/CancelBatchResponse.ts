@@ -3,4 +3,6 @@
 /**
  * Response to a request to cancel a batch.
  */
-export type CancelBatchResponse = Record<string, unknown>;
+export type CancelBatchResponse = {
+    [key: string]: unknown;
+};

@@ -11,16 +11,7 @@ import type * as Cohere from "../../../../index";
  *     }
  */
 export interface CreateEmbedJobRequest {
-    /**
-     * ID of the embedding model.
-     *
-     * Available models and corresponding embedding dimensions:
-     *
-     * - `embed-english-v3.0` : 1024
-     * - `embed-multilingual-v3.0` : 1024
-     * - `embed-english-light-v3.0` : 384
-     * - `embed-multilingual-light-v3.0` : 384
-     */
+    /** ID of one of the available [Embedding models](https://docs.cohere.com/docs/cohere-embed). */
     model: string;
     /** ID of a [Dataset](https://docs.cohere.com/docs/datasets). The Dataset must be of type `embed-input` and must have a validation status `Validated` */
     datasetId: string;

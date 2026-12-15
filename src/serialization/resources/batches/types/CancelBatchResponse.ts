@@ -10,5 +10,7 @@ export const CancelBatchResponse: core.serialization.Schema<
 > = core.serialization.record(core.serialization.string(), core.serialization.unknown());
 
 export declare namespace CancelBatchResponse {
-    export type Raw = Record<string, unknown>;
+    export type Raw = {
+        [key: string]: unknown;
+    };
 }

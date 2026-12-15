@@ -15,7 +15,7 @@ export interface GenerateStreamRequest {
      */
     prompt: string;
     /**
-     * The identifier of the model to generate with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental).
+     * The identifier of the model to generate with. See the available [Cohere models](https://docs.cohere.com/docs/models).
      * Smaller, "light" models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.
      */
     model?: string;
